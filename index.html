@@ -1,0 +1,409 @@
+<title>紐西蘭南島行程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: phone app. Fjord-ink header with a ridge line, day chips under it, five-tab bottom bar. */
+:root {
+  --bg: #eef4f3;
+  --surface: #ffffff;
+  --ink: #12303a;
+  --muted: #566f77;
+  --line: #d3e0e0;
+  --accent: #14705f;
+  --accent-ink: #ffffff;
+  --accent-soft: #d8ede7;
+  --warn: #9a5a00;
+  --warn-soft: #fbeccd;
+  --hero: #0f2d37;
+  --hero-ink: #eaf5f3;
+  --font-body: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-num: "Space Grotesk", "Noto Sans TC", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1a1f; --surface: #14262d; --ink: #e4f0ee; --muted: #93aeb5; --line: #25414a;
+    --accent: #4fc2a8; --accent-ink: #06231d; --accent-soft: #17413a; --warn: #f0b960; --warn-soft: #3a2d12;
+    --hero: #081318; --hero-ink: #eaf5f3; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1a1f; --surface: #14262d; --ink: #e4f0ee; --muted: #93aeb5; --line: #25414a;
+  --accent: #4fc2a8; --accent-ink: #06231d; --accent-soft: #17413a; --warn: #f0b960; --warn-soft: #3a2d12;
+  --hero: #081318; --hero-ink: #eaf5f3; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px;
+  -webkit-text-size-adjust: 100%;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--hero); }
+.wrap { max-width: 640px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.hero { margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))); background: var(--hero); color: var(--hero-ink); padding: 22px max(16px, env(safe-area-inset-left, 0px)) 0; }
+.hero-in { max-width: 640px; margin: 0 auto; }
+.hero .kicker { font-family: var(--font-num); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.hero h1 { margin: 4px 0 2px; font-size: 28px; line-height: 1.2; font-weight: 800; text-wrap: balance; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; opacity: .85; margin: 0; }
+.hero svg { display: block; width: 100%; height: 56px; margin-top: 10px; }
+
+/* day chips */
+.chips-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: 640px; margin: 0 auto; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; min-width: 54px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 6px 10px; text-align: center; font: inherit; cursor: pointer; line-height: 1.2; }
+.chip b { display: block; font-family: var(--font-num); font-size: 16px; font-weight: 700; }
+.chip span { font-size: 11px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip[aria-pressed="true"] span { color: var(--accent-ink); opacity: .85; }
+
+/* day content */
+.day-head { padding: 18px 0 6px; }
+.day-head .d { font-family: var(--font-num); font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: .06em; }
+.day-head h2 { margin: 2px 0 6px; font-size: 21px; line-height: 1.3; font-weight: 800; text-wrap: balance; }
+.day-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.fact { font-size: 13px; background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 3px 12px; }
+.fact.warn { background: var(--warn-soft); color: var(--warn); }
+.tl { list-style: none; margin: 10px 0 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.tl li:first-child { border-top: 0; }
+.time { font-family: var(--font-num); font-size: 13px; font-weight: 700; color: var(--accent); line-height: 1.5; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.what { min-width: 0; }
+.what .x { font-weight: 500; }
+.what .n { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.go { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-size: 13.5px; font-weight: 700; }
+.go svg { width: 15px; height: 15px; flex: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+.card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+.card ul { margin: 6px 0 0; padding-left: 20px; }
+.card li { margin: 3px 0; }
+.card.warn { background: var(--warn-soft); border-color: transparent; }
+.card.warn h3 { color: var(--warn); }
+.hint { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+
+/* sections */
+.sec-title { font-size: 22px; font-weight: 800; margin: 22px 0 4px; }
+.sec-sub { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12.5px; border-top: 0; white-space: nowrap; }
+td.num, th.num { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.stay { display: grid; gap: 4px; }
+.stay .nights { font-family: var(--font-num); font-size: 12.5px; color: var(--accent); font-weight: 700; }
+.stay .name { font-weight: 800; font-size: 16px; }
+.stay .row { color: var(--muted); font-size: 13.5px; }
+.stay .miss { color: var(--warn); }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.check:first-of-type { border-top: 0; }
+.check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+.check span { min-width: 0; }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+.big { font-family: var(--font-num); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.cost { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cost:last-child { border-bottom: 0; }
+.c-date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.c-name { font-weight: 600; }
+.c-amt { text-align: right; font-variant-numeric: tabular-nums; }
+.c-twd { font-family: var(--font-num); font-weight: 700; }
+.c-nzd { font-size: 12px; color: var(--muted); }
+.pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.pill.todo { background: var(--warn-soft); color: var(--warn); }
+.cost.total { grid-template-columns: minmax(0, 1fr) auto; padding: 0; border: 0; }
+/* bottom nav */
+nav.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+nav.bar .in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 640px; margin: 0 auto; gap: 2px; }
+nav.bar button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 11.5px; padding: 6px 2px; border-radius: 10px; display: grid; justify-items: center; gap: 2px; cursor: pointer; min-height: 52px; }
+nav.bar button svg { width: 22px; height: 22px; }
+nav.bar button[aria-current="page"] { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { .view { animation: fade .18s ease-out; } @keyframes fade { from { opacity: .4; } to { opacity: 1; } } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-in">
+      <div class="kicker">South Island · New Zealand</div>
+      <h1>紐西蘭南島 10 天 9 夜</h1>
+      <p class="meta"><span>2027/2/26 – 3/7</span><span>6 人</span><span>Kia Carnival 自駕</span></p>
+      <svg viewBox="0 0 640 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 56 L0 38 L40 26 L70 34 L120 10 L150 28 L190 18 L240 40 L290 22 L330 6 L372 30 L410 20 L460 38 L520 14 L560 30 L600 22 L640 34 L640 56 Z" fill="var(--bg)" opacity=".18"/>
+        <path d="M0 56 L0 46 L60 36 L110 44 L170 28 L230 46 L300 34 L360 48 L430 32 L500 46 L570 36 L640 44 L640 56 Z" fill="var(--bg)"/>
+      </svg>
+    </div>
+  </header>
+
+  <section id="v-days" class="view" aria-label="每日行程">
+    <div class="chips-bar"><div class="chips" id="chips" role="group" aria-label="選擇日期"></div></div>
+    <div id="day"></div>
+  </section>
+  <section id="v-transport" class="view" hidden aria-label="交通"></section>
+  <section id="v-stay" class="view" hidden aria-label="住宿"></section>
+  <section id="v-budget" class="view" hidden aria-label="花費"></section>
+</div>
+
+<nav class="bar" aria-label="主選單"><div class="in" id="nav"></div></nav>
+
+<script>
+(function () {
+  var NAVSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICON = {
+    go: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 21l7.5-4.2 7.5 4.2z"/></svg>',
+    days: NAVSVG + '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    transport: NAVSVG + '<path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 13h.01M17 13h.01"/></svg>',
+    stay: NAVSVG + '<path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="11" r="1.5"/></svg>',
+    budget: NAVSVG + '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg>'
+  };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function nav(q) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+
+  /* ---------- 每日行程資料 ---------- */
+  var DAYS = [
+    { d: '2/26', w: '五', t: '基督城 → Rakaia Gorge / Castle Hill → Methven', sum: '全員中午前後到齊，14:00 取車後一路開到 Methven，節奏輕鬆。', drive: '車程約 2 小時', stay: 'Methven（Tobey 訂）',
+      items: [
+        ['00:10–00:50', 'Tobey、Alvin、Casey 抵達基督城機場，入住機場附近旅館（Alvin 訂）', [['基督城機場', 'Christchurch Airport New Zealand']], '自助住宿，入住時間隨時；退房 10:00–11:00'],
+        ['12:50', '小賴、阿鄭、Vivian 抵達，與其他三人會合', [], '入境、領行李約 1 小時'],
+        ['13:50–14:45', '在 Go Rentals 基督城機場取車、裝行李', [['Go Rentals 機場店', 'Go Rentals Christchurch Airport']], 'Kia Carnival 8 人座'],
+        ['14:45–15:30', '超市採買水與零食', [['Pak\'nSave Rolleston', 'Pak\'nSave Rolleston']], '可以順路到大型超市 Pak\'nSave Rolleston 採買；收據記得保留，停車可能有優惠'],
+        ['15:30–16:45', '開車到 Rakaia Gorge', [['Rakaia Gorge', 'Rakaia Gorge Lookout New Zealand'], ['Evans Reserve 停車處', 'Evans Reserve Public Toilets Rakaia Gorge']], '車程約 1 小時 15 分；可以將車停在 Evans Reserve Public Toilets，車位較多，也有洗手間'],
+        ['16:45–18:30', '拍照、走觀景台與橋邊', [], ''],
+        ['18:30–19:00', '開車到 Methven', [['Methven', 'Methven New Zealand']], '車程約 25 分鐘'],
+        ['19:00–19:30', '入住、晚餐、小鎮散步', [], '小鎮餐廳多在 20:00 前後收']
+      ] },
+    { d: '2/27', w: '六', t: 'Methven → Fairlie → 蒂卡波 → 普卡基', sum: '吃鹹派、看好牧羊人教堂和蒂卡波湖，晚上住普卡基。', drive: '車程合計約 3 小時', stay: '普卡基（Casey 訂）',
+      items: [
+        ['08:30–09:00', 'Methven 早餐、退房', [], ''],
+        ['09:00–10:30', '開車到 Fairlie Bakehouse', [['Fairlie Bakehouse', 'Fairlie Bakehouse New Zealand']], '車程約 100 km、1 小時 30 分'],
+        ['10:30–12:00', 'Fairlie Bakehouse 吃鹹派、午餐', [], '午餐尖峰會排隊，建議 11:30 前到'],
+        ['12:00–13:00', '開車到蒂卡波湖', [['蒂卡波湖', 'Lake Tekapo New Zealand']], '車程約 45 km、40 分鐘'],
+        ['13:00–16:00', '好牧羊人教堂、約翰山天文台 Astro Cafe', [['好牧羊人教堂', 'Church of the Good Shepherd Lake Tekapo'], ['約翰山天文台', 'Mount John Observatory Lake Tekapo'], ['Astro Cafe', 'Astro Cafe Mount John Lake Tekapo']], '教堂免費，旺季人多，早到好拍照；約翰山天文台過路費 NZ$14；Astro Cafe 營業時間 9:00–16:00'],
+        ['16:00–16:40', '開車到普卡基湖', [['普卡基湖', 'Lake Pukaki Lookout New Zealand']], '車程約 45 km、40 分鐘'],
+        ['17:00–18:30', '普卡基湖觀景台、拍照', [], '天氣好時可以看到庫克山'],
+        ['18:30 後', '前往住宿、晚餐、看星星', [['住宿', '105 Braemar Mount Cook Station Road, Lake Tekapo 7945']], '星空保護區，天氣晴朗時夜晚可在湖邊看銀河；建議觀星時間 22:15–00:00；完全天黑 22:10，月亮升起 23:06']
+      ],
+      extra: { h: '觀光美食推薦', list: ['The Better Batter：網友推薦的炸魷魚店。', 'Monster Kitchen：網路評價很高，有人稱是人生吃過最好吃的炸雞和漢堡，評價比 The Better Batter 更好。', 'Dolce Crepes：可麗餅店，評價 4.9 顆星，隨便點都不踩雷。', 'Mackenzies Cafe Bar & Grill：推薦石板燒，可以利用加熱石板自行掌握食材熟度，體驗比較特別。', 'High Country Salmon：鮭魚養殖場的水上餐廳，營業至 20:00，評價比 Mount Cook 的更好一些。'] } },
+    { d: '2/28', w: '日', t: '庫克山塔斯曼冰川直升機健行 → Twizel', sum: '全天重點是塔斯曼冰川直升機健行。', drive: '車程約 2 小時 45 分', stay: 'Twizel（阿鄭訂）',
+      alerts: ['直升機健行已預約，6 人同梯，天候不佳可能取消；下方時間是預留，實際以業者通知為準。'],
+      items: [
+        ['08:30–09:00', '早餐、退房', [], ''],
+        ['09:00–10:00', '開車到庫克山村', [['庫克山村', 'Mount Cook Village New Zealand']], '車程約 55 km、1 小時，沿普卡基湖畔'],
+        ['10:20', '活動報到', [], '提早 30 分鐘到'],
+        ['11:00–14:00', '塔斯曼冰川直升機健行（預留時間）', [], '已預約，6 人同梯，天候不佳可能取消'],
+        ['14:00 後', '午餐', [['Jasmine Thai Restaurant', 'Jasmine Thai Restaurant Mount Cook Village']], '庫克山村選擇不多，可自備；Jasmine Thai Restaurant 是許多人推薦的泰式餐廳，營業時間 16:30–20:30，週一公休'],
+        ['午餐後', 'Kea Point 步道、Tasman Glacier View 或 Hooker Valley Track 三選一', [['Kea Point', 'Kea Point Track Mount Cook'], ['Tasman Glacier View', 'Tasman Glacier View Track'], ['Hooker Valley Track', 'Hooker Valley Track Mount Cook'], ['The Old Mountaineers Cafe', 'The Old Mountaineers Cafe Mount Cook Village']], '步行，Kea Point 與 Tasman Glacier View 各約 1 小時內，Hooker Valley 約 3 小時，視體力三選一；下午茶選項：The Old Mountaineers Cafe'],
+        ['傍晚', '開車到 Twizel 入住', [['Twizel', 'Twizel New Zealand']], '車程約 65 km、50 分鐘'],
+        ['晚上', 'Twizel 晚餐、休息', [], '鎮上餐廳不多，需先查營業時間；建議觀星時間 22:30–23:45；完全天黑 22:20，月亮升起 23:46']
+      ],
+      extra: { h: '備案', t: '若直升機因天候取消，當天改走 Hooker Valley Track（來回約 3 小時），所以預約時最好留一個彈性時間。預計先訂早上的班次，若不行就延至下午，再不行隔天早上還有一次機會（從 Twizel 去）。' } },
+    { d: '3/1', w: '一', t: 'Twizel → Lake Pukaki → Lindis Pass → 瓦納卡', sum: '早上吃鮭魚生魚片，再翻過 Lindis Pass 到瓦納卡。', drive: '車程合計約 3 小時', stay: '瓦納卡（Vivian 訂）',
+      items: [
+        ['09:00', 'Twizel 出發', [], '前一晚先加滿油'],
+        ['09:20–10:30', 'Mt Cook Alpine Salmon（鮭魚生魚片）與普卡基湖', [['Mt Cook Alpine Salmon', 'Mt Cook Alpine Salmon Twizel']], '車程約 10 分鐘；鮭魚店營業時間 9:00–17:00'],
+        ['10:30–12:30', '經 Lindis Pass 景觀公路，沿途停車拍照', [['Lindis Pass', 'Lindis Pass Lookout New Zealand']], '車程約 130 km，純開車約 1 小時 45 分'],
+        ['12:30–13:30', '午餐、休息', [['Tarras', 'Tarras New Zealand']], '路上店家少，可在 Tarras 或到瓦納卡再吃'],
+        ['14:00–15:00', '抵達瓦納卡、入住', [['瓦納卡', 'Wanaka New Zealand']], '車程約 65 km、50 分鐘'],
+        ['16:00–18:00', 'That Wanaka Tree、湖畔散步', [['That Wanaka Tree', 'That Wanaka Tree']], '日落前人較少'],
+        ['晚上', '瓦納卡晚餐', [], '建議觀星時間 22:15–00:30；完全天黑 22:25，月亮升起 00:35']
+      ] },
+    { d: '3/2', w: '二', t: '瓦納卡 → Crown Range → Arrowtown → 皇后鎮', sum: '走 Crown Range 山路到箭鎮，再逛鹿園，傍晚進皇后鎮，晚餐吃 Fergburger。', drive: '車程合計約 2–2.5 小時', stay: '皇后鎮（Alvin 訂，3/2–5）',
+      items: [
+        ['09:00', '瓦納卡出發', [], '退房、行李上車'],
+        ['09:30–10:30', 'Cardrona、Crown Range Lookout', [['Crown Range Lookout', 'Crown Range Summit Lookout New Zealand']], '車程約 40 km、40 分鐘；山路彎多，難開'],
+        ['11:00–12:30', '箭鎮 Arrowtown、午餐', [['Arrowtown', 'Arrowtown New Zealand'], ['Bendix Stables', 'Bendix Stables Arrowtown'], ['Mantra Restaurant', 'Mantra Restaurant Arrowtown'], ['Arrowtown Bakery', 'Arrowtown Bakery']], '車程約 25 km、30 分鐘；美食推薦見下方'],
+        ['13:15–15:45', 'Deer Park Heights 鹿園', [['Deer Park Heights', 'Deer Park Heights Queenstown']], '車程約 35 分鐘；入園需付費'],
+        ['16:15–17:00', '皇后鎮入住', [], '車程約 30 分鐘'],
+        ['17:30 後', '湖畔散步，晚餐 Fergburger', [['Fergburger', 'Fergburger Queenstown']], '排隊很長，建議 17:30 前後去，或先電話點餐']
+      ],
+      extra: { h: '箭鎮美食推薦', list: ['Bendix Stables：排骨 Ribs 和淡菜 Mussels 看起來都很值得嘗試。', 'Mantra Restaurant：網友評價很高的印度料理，有人說比米其林餐廳還好吃。推薦羊肉燜飯、咖哩羊腿和 Naan 印度烤餅，網友建議避開豬肉和雞肉料理。', 'Wolf Coffee。', 'Bendix Stables 旁的冰淇淋店：推薦蜂蜜冰淇淋，奶香冰淇淋中帶有蜂蜜脆餅。', 'Arrowtown Bakery：推薦牛排起司派 Steak & Cheese Pie。'] } },
+    { d: '3/3', w: '三', t: 'Glenorchy 騎馬與景觀公路', sum: '沿 Lake Wakatipu 開到 Glenorchy 騎馬。', drive: '來回車程約 1 小時 30 分', stay: '皇后鎮（第 2 晚）',
+      items: [
+        ['08:30', '早餐', [], ''],
+        ['08:30–09:30', '開車到 Glenorchy，沿途在 Bob\'s Cove 等觀景點停車', [['Glenorchy', 'Glenorchy New Zealand'], ['Bob\'s Cove', 'Bob\'s Cove Queenstown']], '車程約 50 km、1 小時；景觀公路彎多，開慢一點'],
+        ['10:00–11:00', 'Glenorchy Lagoon Walkway 散步', [['Lagoon Walkway', 'Glenorchy Lagoon Walkway']], '步行，約 1 小時，免費'],
+        ['11:30–12:00', 'Glenorchy 午餐', [['Mrs Woolly\'s General Store', 'Mrs Woolly\'s General Store Glenorchy']], 'Mrs Woolly\'s General Store 的派；Real Fruit Ice Cream（當地推薦的水果冰淇淋）'],
+        ['12:30', '活動報到', [], ''],
+        ['13:00–15:00', 'Glenorchy 騎馬', [['騎馬業者', 'horse trek Glenorchy New Zealand']], 'Lighthouse，已預約，30 分鐘前抵達'],
+        ['15:30–16:00', 'Paradise 地標', [['Paradise', 'Paradise Glenorchy New Zealand']], '約 20 分鐘，路況多為碎石路與產業道路'],
+        ['16:30–17:30', '返回皇后鎮，沿途拍照', [], '車程約 50 分鐘'],
+        ['17:30 後', '晚餐、休息', [], '']
+      ] },
+    { d: '3/4', w: '四', t: '皇后鎮', sum: '皇后鎮自由活動，下午坐 Skyline 纜車與滑車，看完夜景下山。', drive: '當天不開車', stay: '皇后鎮（第 3 晚）',
+      items: [
+        ['08:00', '早餐', [], ''],
+        ['09:00–12:00', '皇后鎮湖畔、Queenstown Gardens、市區自由活動', [['Queenstown Gardens', 'Queenstown Gardens']], '步行，免費'],
+        ['12:30–14:00', '午餐', [['Fergbaker', 'Fergbaker Queenstown'], ['Fergburger', 'Fergburger Queenstown'], ['Harbour Fish', 'Harbour Fish Queenstown']], '市區步行即可；推薦清單見下方'],
+        ['16:00–17:00', 'Skyline 纜車與滑車，觀景台', [['Skyline', 'Skyline Queenstown Gondola Luge']], '需買票，建議先網路購票；皇后鎮停車另計'],
+        ['17:00', 'Skyluge', [], ''],
+        ['20:00', '看完夜景下山', [], '']
+      ],
+      extra: { h: '午餐與購物推薦', list: ['Fergbaker：奶油甜甜圈。', 'Birria Taco：目前只有牛肉口味。', 'Taco\'s Land：牛肉口味。', 'Fergburger：脆皮五花肉和牛肉口味漢堡。', 'Souvenirs：Fergburger 附近有一家紀念品店，據說價格相對便宜。', 'Windy Ridge：牛奶。', 'Harbour Fish：生蠔和螯蝦，生蠔可能下午就會售完，建議早點前往。'] } },
+    { d: '3/5', w: '五', t: '皇后鎮 → Cromwell → 象石群 → 奧馬魯', sum: '中午出發，當天車程約 4 小時 30 分，傍晚抵達奧馬魯，晚上看小企鵝。', drive: '車程約 4 小時 30 分', stay: '奧馬魯（小賴訂）',
+      items: [
+        ['08:00–09:00', '早餐、退房、行李上車', [], ''],
+        ['11:45–12:40', '開車到 Cromwell', [['Cromwell', 'Cromwell New Zealand']], '車程約 60 km、50 分鐘；水果產區，可以順便買水果（2–3 月剛好是產季）'],
+        ['12:40–13:40', '午餐', [['The Stoaker Room', 'The Stoaker Room Cromwell']], 'The Stoaker Room Cromwell：以酒桶烹調料理為特色，帶有較濃厚的煙燻風味，網友表示肉質不會太乾柴；另外也有水果冰淇淋可以嘗試'],
+        ['17:00', '象石群', [['象石群', 'Elephant Rocks Duntroon New Zealand']], '車程約 2.5 小時'],
+        ['18:00', '入住', [['住宿', '16A Avon Street, Oamaru 9400']], '車程約 40 分鐘'],
+        ['19:00', '看小企鵝', [['The Slipway', 'The Slipway Oamaru'], ['付費區', 'Oamaru Blue Penguin Colony']], '日落時間 20:16；免費觀賞點：The Slipway、17 Waterfront Road 等；付費區 NZ$47／人，完全不可拍照'],
+        ['21:30', '晚餐', [], '']
+      ] },
+    { d: '3/6', w: '六', t: '奧馬魯 → 基督城', sum: '上午逛奧馬魯舊城區，下午開約 3 小時到基督城，晚上 9:00 前加滿油並還車。', drive: '車程約 3 小時', stay: '基督城（Alvin 訂）',
+      alerts: ['Tasman Holiday Parks 入住到 21:00 為止，先入住卸行李，再去機場還車。'],
+      items: [
+        ['08:30–09:30', '早餐、退房', [], ''],
+        ['09:30–11:00', '奧馬魯維多利亞舊城區散步', [['舊城區', 'Oamaru Victorian Precinct']], '步行，免費'],
+        ['11:00–12:30', '開車到 Timaru 午餐', [['Timaru', 'Timaru New Zealand']], '車程約 85 km、1 小時'],
+        ['12:30–13:45', '午餐、休息', [['The Natural Dairy', 'The Natural Dairy Timaru'], ['Star and Garter', 'Star and Garter Restaurant Timaru'], ['Bullock Restaurant', 'Bullock Restaurant Timaru']], '推薦清單見下方'],
+        ['13:45–16:15', '開車到基督城', [['基督城', 'Christchurch Central New Zealand']], '車程約 165 km、2 小時'],
+        ['16:15–18:30', '晚餐', [], ''],
+        ['18:30–19:30', '先到 Tasman Holiday Parks 入住、卸行李（入住時間 14:00–21:00），再逛基督城市區', [['住宿', '39 Meadow Street, Christchurch 8052']], '停車費另計'],
+        ['19:30–20:30', '加滿油，開到基督城機場還車', [['機場還車', 'Christchurch Airport rental car return']], 'Alvin & Casey'],
+        ['21:00 前', '還車，搭 Uber 或計程車回住宿', [], '住宿在 Meadow Street，距機場車程約 15–20 分鐘（估算）']
+      ],
+      extra: { h: 'Timaru 午餐推薦', list: ['The Natural Dairy：自助牛奶販售點，記得準備零錢，也可以自備容器裝牛奶，據說這樣可以便宜 2 元。', 'Star and Garter Restaurant：海鮮湯。', 'Bullock Restaurant：網友評價份量大、好吃、CP 值高，不過口味偏重；如果想嘗試比較特別的料理，也可以點鹿肉。'] } },
+    { d: '3/7', w: '日', t: '返程', sum: '兩班都是清晨起飛，3/6 還車後沒有車可用，可先預約凌晨的 Uber、計程車或接駁。', drive: '不開車', stay: '',
+      items: [
+        ['約 03:00–03:30', '小賴、阿鄭抵達基督城機場，辦理國際線報到', [['基督城機場', 'Christchurch Airport New Zealand']], '06:00 起飛'],
+        ['約 05:15', 'Alvin、Casey、Tobey、Vivian 抵達機場，辦理國內線報到', [], '07:00 起飛'],
+        ['06:00–07:35', '小賴、阿鄭：基督城 → 雪梨', [], '之後 雪梨 11:05 → 香港 17:25，香港 19:35 → 台北 21:20（皆當地時間）'],
+        ['07:00–07:50', 'Alvin、Casey、Tobey、Vivian：基督城 → 威靈頓', [], '航程約 50 分鐘']
+      ] }
+  ];
+
+  var STAYS = [
+    ['2/25–26', '基督城機場附近', 'The Airport Homestay House', '自助入住，時間隨時；退房 10:00–11:00', 'Alvin', 'Booking.com'],
+    ['2/26–27', 'Methven', 'Airbnb 房源', '入住 15:00 後，退房 10:00 前', 'Tobey', 'Airbnb'],
+    ['2/27–28', '普卡基', '普卡基住宿', '入住 15:00–19:00，退房 10:30 前', 'Casey', ''],
+    ['2/28–3/1', 'Twizel', 'Airbnb 房源', '入住 15:00 後，退房 10:00 前', '阿鄭', 'Airbnb'],
+    ['3/1–2', '瓦納卡', '瓦納卡住宿', '入住 15:00 後，退房 10:00 前', 'Vivian', ''],
+    ['3/2–5', '皇后鎮', '皇后鎮住宿', '入住 15:00 後，退房 10:00 前', 'Alvin', ''],
+    ['3/5–6', '奧馬魯', 'Airbnb（房東 Amy）', '入住 14:00 後，退房 10:00 前', '小賴', 'Airbnb'],
+    ['3/6–7', '基督城', 'Tasman Holiday Parks - Christchurch', '入住 14:00–21:00，退房 10:00 前', 'Alvin', 'Booking.com']
+  ];
+
+
+  /* ---------- 繪製 ---------- */
+  function btn(p) { return '<a class="go" href="' + esc(nav(p[1])) + '" target="_blank" rel="noopener">' + ICON.go + esc(p[0]) + '</a>'; }
+
+  var cur = 0;
+  function dayIndexFromToday() {
+    var n = new Date(), y = n.getFullYear();
+    if (y !== 2027) return 0;
+    var m = n.getMonth() + 1, d = n.getDate(), i;
+    for (i = 0; i < DAYS.length; i++) { var p = DAYS[i].d.split('/'); if (+p[0] === m && +p[1] === d) return i; }
+    return 0;
+  }
+  function renderChips() {
+    document.getElementById('chips').innerHTML = DAYS.map(function (x, i) {
+      return '<button class="chip" type="button" data-i="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + esc(x.d) + '</b><span>週' + esc(x.w) + ' · D' + (i + 1) + '</span></button>';
+    }).join('');
+    var on = document.querySelector('.chip[aria-pressed="true"]');
+    if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+  }
+  function renderDay() {
+    var x = DAYS[cur], h = '';
+    h += '<div class="day-head"><div class="d">DAY ' + (cur + 1) + ' · ' + esc(x.d) + '（' + esc(x.w) + '）</div><h2>' + esc(x.t) + '</h2><p>' + esc(x.sum) + '</p></div>';
+    h += '<div class="facts"><span class="fact">' + esc(x.drive) + '</span>' + (x.stay ? '<span class="fact">住宿：' + esc(x.stay) + '</span>' : '') + '</div>';
+    if (x.alerts) h += '<div class="card warn"><h3>注意</h3><ul>' + x.alerts.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    h += '<ol class="tl">' + x.items.map(function (it) {
+      return '<li><div class="time">' + esc(it[0]) + '</div><div class="what"><div class="x">' + esc(it[1]) + '</div>' +
+        (it[3] ? '<div class="n">' + esc(it[3]) + '</div>' : '') +
+        (it[2].length ? '<div class="btns">' + it[2].map(btn).join('') + '</div>' : '') + '</div></li>';
+    }).join('') + '</ol>';
+    if (x.extra) {
+      var e = x.extra;
+      h += '<div class="card"><h3>' + esc(e.h) + '</h3>' + (e.list ? '<ul>' + e.list.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') + (e.t ? '<p style="margin:' + (e.list ? '8px' : '0') + ' 0 0">' + esc(e.t) + '</p>' : '') + (e.q ? '<div class="btns">' + btn(e.q) + '</div>' : '') + '</div>';
+    }
+    h += '<p class="hint">點地點按鈕會在 Google Maps 開啟導航。山區訊號會中斷，請先下載離線地圖。</p>';
+    document.getElementById('day').innerHTML = h;
+  }
+
+  function renderTransport() {
+    var legs = [['2/26', '機場 → Rakaia Gorge → Methven', '約 115 km', '約 1 小時 40 分'], ['2/27', 'Methven → Fairlie → 蒂卡波 → 普卡基', '約 190 km', '約 3 小時'], ['2/28', '普卡基 → 庫克山村 → Twizel', '約 120 km', '約 1 小時 50 分'], ['3/1', 'Twizel → Lindis Pass → 瓦納卡', '約 130 km', '約 1 小時 45 分（不含鮭魚店）'], ['3/2', '瓦納卡 → Crown Range → 箭鎮 → 皇后鎮', '約 100 km', '約 2–2.5 小時'], ['3/3', '皇后鎮 ⇄ Glenorchy', '約 100 km 來回', '約 1 小時 30 分'], ['3/4', '皇后鎮市區', '—', '不開車'], ['3/5', '皇后鎮 → Cromwell → 象石群 → 奧馬魯', '—', '約 4 小時 30 分'], ['3/6', '奧馬魯 → Timaru → 基督城 → 機場', '約 260 km', '約 3 小時']];
+    var h = '<h2 class="sec-title">交通</h2><p class="sec-sub">全程自駕，車程為估算值，出發前請用 Google Maps 再確認。</p>';
+    h += '<div class="card"><h3>租車</h3><div class="stay"><div class="name">Kia Carnival 8 人座（Go Rentals）</div><div class="row">取車：2/26 14:00，基督城機場</div><div class="row">還車：3/6 21:00，基督城機場</div><div class="row">保險：Peace of Mind，自負額 NZD 1,500</div></div><div class="btns"><a class="go" href="' + esc(nav('Go Rentals Christchurch Airport')) + '" target="_blank" rel="noopener">' + ICON.go + '取車點導航</a></div></div>';
+    h += '<div class="card"><h3>每日車程</h3><div class="scroll"><table><thead><tr><th>日期</th><th>路線</th><th>距離</th><th>時間</th></tr></thead><tbody>' + legs.map(function (l) { return '<tr><td>' + l[0] + '</td><td>' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td><td>' + esc(l[3]) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    h += '<div class="card"><h3>航班</h3><div class="scroll"><table><thead><tr><th>誰</th><th>航班</th><th>時間</th></tr></thead><tbody>' +
+      '<tr><td>Tobey</td><td>墨爾本 → 基督城</td><td>2/25 18:50 → 2/26 00:10</td></tr>' +
+      '<tr><td>Alvin、Casey</td><td>布里斯本 → 基督城</td><td>2/25 18:20 → 2/26 00:50</td></tr>' +
+      '<tr><td>小賴、阿鄭、Vivian</td><td>桃園 → 香港 → 基督城</td><td>2/25 15:45 → 2/26 12:50</td></tr>' +
+      '<tr><td>小賴、阿鄭</td><td>基督城 → 雪梨 → 香港 → 桃園</td><td>3/7 06:00 → 21:20</td></tr>' +
+      '<tr><td>Alvin、Casey、Tobey、Vivian</td><td>基督城 → 威靈頓</td><td>3/7 07:00 → 07:50</td></tr>' +
+      '</tbody></table></div></div>';
+    h += '<div class="card"><h3>開車提醒</h3><ul><li>靠左行駛，單線橋要看讓行標誌。</li><li>山路彎多，建議輪流開、每 2 小時休息。</li><li>山區與小鎮加油站少，油量低於一半就加。</li><li>Kia Carnival 6 人加行李空間有限，一人限一個 29 寸以下行李。</li><li>3/6 還車後沒有車，3/7 凌晨到機場要先叫好 Uber 或計程車。</li><li>緊急電話：111（警察、消防、救護）。</li></ul></div>';
+    document.getElementById('v-transport').innerHTML = h;
+  }
+
+  function renderStay() {
+    var h = '<h2 class="sec-title">住宿</h2><p class="sec-sub">共 8 晚。</p>';
+    h += STAYS.map(function (s) {
+      return '<div class="card"><div class="stay"><div class="nights">' + esc(s[0]) + ' · ' + esc(s[1]) + '</div><div class="name">' + esc(s[2]) + '</div><div class="row">' + esc(s[3]) + '</div><div class="row">預定人：' + esc(s[4]) + (s[5] ? '（' + esc(s[5]) + '）' : '') + '</div></div></div>';
+    }).join('');
+    document.getElementById('v-stay').innerHTML = h;
+  }
+
+  var COSTS = [
+    ['2/26–2/27', 'Methven 住宿', '', 8935, 1],
+    ['2/27–2/28', '普卡基住宿', '', 13767, 0],
+    ['2/28–3/1', 'Twizel 住宿', '', 11808, 1],
+    ['3/1–3/2', '瓦納卡住宿', '', 13137, 1],
+    ['3/2–3/5', '皇后鎮住宿', '', 44581, 1],
+    ['3/5–3/6', '奧馬魯住宿', '', 8224, 1],
+    ['3/6–3/7', '基督城住宿', '', 3421, 1],
+    ['2/26–3/6', '租車', '', 51700, 0]
+  ];
+  function money(n, d) { return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function renderBudget() {
+    var tw = 0, h = '<h2 class="sec-title">花費</h2><p class="sec-sub">金額待補的項目先留空。</p>';
+    h += '<div class="card cost-list">' + COSTS.map(function (c) {
+      if (c[3]) tw += c[3];
+      return '<div class="cost"><div class="c-main"><div class="c-date">' + esc(c[0]) + '</div><div class="c-name">' + esc(c[1]) + '</div></div>' +
+        '<div class="c-amt"><div class="c-twd">' + (c[3] ? 'NT$' + money(c[3], 0) : 'NT$ 待補') + '</div>' + (c[2] ? '<div class="c-nzd">NZ$' + money(c[2], 2) + '</div>' : '') + '</div>' +
+        '<span class="pill ' + (c[4] ? 'ok' : 'todo') + '">' + (c[4] ? '已付' : '未付') + '</span></div>';
+    }).join('') + '</div>';
+    h += '<div class="card"><div class="cost total"><div class="c-main"><div class="c-name">合計（已填金額）</div></div><div class="c-amt"><div class="c-twd">NT$' + money(tw, 0) + '</div></div></div></div>';
+    document.getElementById('v-budget').innerHTML = h;
+  }
+
+  /* ---------- 導覽 ---------- */
+  var TABS = [['days', '每日行程'], ['transport', '交通'], ['stay', '住宿'], ['budget', '花費']];
+  function show(id) {
+    TABS.forEach(function (t) { document.getElementById('v-' + t[0]).hidden = t[0] !== id; });
+    var bs = document.querySelectorAll('#nav button');
+    for (var i = 0; i < bs.length; i++) { if (bs[i].getAttribute('data-t') === id) bs[i].setAttribute('aria-current', 'page'); else bs[i].removeAttribute('aria-current'); }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function route() {
+    var id = (location.hash || '').replace('#', '');
+    for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === id) return show(id);
+    show('days');
+  }
+  document.getElementById('nav').innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + ICON[t[0]] + '<span>' + t[1] + '</span></button>'; }).join('');
+  document.getElementById('nav').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var id = b.getAttribute('data-t');
+    if (location.hash === '#' + id) route(); else location.hash = id;
+  });
+  window.addEventListener('hashchange', route);
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    cur = +b.getAttribute('data-i'); store('nz-day', String(cur)); renderChips(); renderDay();
+    try { window.scrollTo(0, 0); } catch (er) {}
+  });
+  var saved = parseInt(store('nz-day'), 10);
+  cur = (saved >= 0 && saved < DAYS.length) ? saved : dayIndexFromToday();
+  renderChips(); renderDay(); renderTransport(); renderStay(); renderBudget(); route();
+})();
+</script>
